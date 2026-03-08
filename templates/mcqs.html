@@ -3,66 +3,207 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Generated MCQs</title>
-    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <title>Your MCQ Quiz</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
-
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+        }
+        .header h1 {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        .header p {
+            font-size: 18px;
+            opacity: 0.9;
+        }
         .container {
-            text-align: left;
-            margin-top: 5%;
+            max-width: 900px;
+            margin: 0 auto;
         }
-        .card-body {
-            text-align: left;
+        .question-card {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: all 0.3s;
         }
-        /* Hide the correct answers initially */
+        .question-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .question-number {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        .difficulty-badge {
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        .difficulty-easy {
+            background: #d4edda;
+            color: #155724;
+        }
+        .difficulty-medium {
+            background: #fff3cd;
+            color: #856404;
+        }
+        .difficulty-hard {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        .question-text {
+            font-size: 20px;
+            color: #1a202c;
+            font-weight: 600;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .option {
+            position: relative;
+        }
+        .option input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+        }
+        .option label {
+            display: block;
+            padding: 16px 20px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 16px;
+            color: #2d3748;
+        }
+        .option input[type="radio"]:checked + label {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-color: #667eea;
+        }
+        .option label:hover {
+            border-color: #667eea;
+            background: #f7fafc;
+        }
+        .option input[type="radio"]:checked + label:hover {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
         .correct-answer {
             display: none;
+            margin-top: 15px;
+            padding: 12px 16px;
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            border-radius: 8px;
+            color: #155724;
+            font-weight: 600;
+        }
+        .show-results-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            padding: 18px 36px;
+            background: white;
+            color: #667eea;
+            border: none;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+            z-index: 1000;
+        }
+        .show-results-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+        }
+        @media (max-width: 768px) {
+            .question-text {
+                font-size: 18px;
+            }
+            .show-results-btn {
+                bottom: 20px;
+                right: 20px;
+                padding: 14px 28px;
+                font-size: 16px;
+            }
         }
     </style>
 </head>
 <body>
-    <!-- Start of content -->
-    <h1 class="mt-4 text-center">Generated MCQs</h1>
-    <div class="container" id="mcqs-container">
+    <div class="header">
+        <h1>📝 Your MCQ Quiz</h1>
+        <p>Answer all questions and click "Show Results" to see your score</p>
+    </div>
+    <div class="container">
         {% for index, mcq in mcqs %}
-            <div class="card mb-3">
-                <div class="card-body">
-                    <h5 class="card-title">Q{{ index }}: {{ mcq[0] }}?</h5>
-                    <form>
-                        {% set options = ['A', 'B', 'C', 'D'] %}
-                        {% set num_choices = mcq[1]|length %}
-                        {% for choice_index in range(num_choices) %}
-                            <div class="form-check">
-                                <input class="form-check-input" type="radio" name="answer{{ index }}" id="choice{{ index }}{{ choice_index }}" value="{{ choice_index }}">
-                                <label class="form-check-label" for="choice{{ index }}{{ choice_index }}">
-                                    {{ options[choice_index] }}: {{ mcq[1][choice_index] }}
-                                </label>
-                            </div>
-                        {% endfor %}
-                    </form>
-                    <!-- Display the correct answer with a class -->
-                    <small class="text-muted correct-answer">Correct Answer: {{ mcq[2] }}</small>
+            <div class="question-card">
+                <div class="question-header">
+                    <span class="question-number">Question {{ index }}</span>
+                    <span class="difficulty-badge difficulty-{{ mcq[3] }}">{{ mcq[3] }}</span>
                 </div>
+                <div class="question-text">{{ mcq[0] }}?</div>
+                <div class="options">
+                    {% set options = ['A', 'B', 'C', 'D'] %}
+                    {% set num_choices = mcq[1]|length %}
+                    {% for choice_index in range(num_choices) %}
+                        <div class="option">
+                            <input type="radio" name="answer{{ index }}" id="choice{{ index }}{{ choice_index }}" value="{{ choice_index }}">
+                            <label for="choice{{ index }}{{ choice_index }}">
+                                <strong>{{ options[choice_index] }}.</strong> {{ mcq[1][choice_index] }}
+                            </label>
+                        </div>
+                    {% endfor %}
+                </div>
+                <div class="correct-answer">✓ Correct Answer: {{ mcq[2] }}</div>
             </div>
         {% endfor %}
-        <!-- Button to show results -->
-        <button id="show-results-btn" class="btn btn-primary">Show Results</button>
     </div>
-    <!-- End of content -->
+    <button id="show-results-btn" class="show-results-btn">Show Results 🎯</button>
 
-    <!-- JavaScript to handle showing results -->
-<script>
-    document.getElementById('show-results-btn').addEventListener('click', function() {
-        // Get all elements with the 'correct-answer' class
-        var correctAnswers = document.getElementsByClassName('correct-answer');
-        var correctCount = 0;
-        // Loop through each element and display it
-        for (var i = 0; i < correctAnswers.length; i++) {
-            correctAnswers[i].style.display = 'block';
-        }
-        // Hide the button after showing results
-        this.style.display = 'none';
-    });
-</script>
+    <script>
+        document.getElementById('show-results-btn').addEventListener('click', function() {
+            var correctAnswers = document.getElementsByClassName('correct-answer');
+            for (var i = 0; i < correctAnswers.length; i++) {
+                correctAnswers[i].style.display = 'block';
+            }
+            this.style.display = 'none';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
 </body>
 </html>
