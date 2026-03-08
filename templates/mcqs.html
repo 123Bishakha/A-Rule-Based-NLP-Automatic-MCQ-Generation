@@ -121,6 +121,10 @@
         .option input[type="radio"]:checked + label:hover {
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
         }
+        .option input[type="radio"]:disabled + label {
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
         .correct-answer {
             display: none;
             margin-top: 15px;
@@ -201,6 +205,13 @@
             for (var i = 0; i < correctAnswers.length; i++) {
                 correctAnswers[i].style.display = 'block';
             }
+            
+            // Disable all radio buttons
+            var allRadios = document.querySelectorAll('input[type="radio"]');
+            for (var i = 0; i < allRadios.length; i++) {
+                allRadios[i].disabled = true;
+            }
+            
             this.style.display = 'none';
             window.scrollTo({ top: 0, behavior: 'smooth' });
         });
